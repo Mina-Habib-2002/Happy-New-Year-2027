@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mina Habib Wishes You a Happy New Year 2025!</title>
+    <title>Mina Habib Wishes You a Happy New Year 2027!</title>
     <link rel="icon" type="image/jpg" href="https://i.imghippo.com/files/LYCQ8338Q.jpg">
     <style>
         :root {
@@ -230,8 +230,8 @@
 
     <div class="content" id="content">
         <h1>🌟 Mina Habib Wishes You 🌟</h1>
-        <h1>🎄 A Happy New Year 2025! 🎄</h1>
-        <div class="countdown-title-window">Countdown Until 2026</div>
+        <h1>🎄 A Happy New Year 2027! 🎄</h1>
+        <div class="countdown-title-window">Countdown Until 2027</div>
         <div class="countdown">
             <div>Months: <span id="months">0</span> Left</div>
             <div>Weeks: <span id="weeks">0</span> Left</div>
@@ -240,7 +240,7 @@
             <div>Minutes: <span id="minutes">0</span> Left</div>
             <div>Seconds: <span id="seconds">0</span> Left</div>
         </div>
-        <h2 style="margin-bottom: clamp(1rem, 3vw, 2rem);">May your 2025 be filled with endless joy, remarkable success, and boundless happiness!</h2>
+        <h2 style="margin-bottom: clamp(1rem, 3vw, 2rem);">May your 2027 be filled with endless joy, remarkable success, and boundless happiness!</h2>
         <div class="message-area">
             <form id="messageForm" action="https://docs.google.com/forms/d/e/1FAIpQLSekCnCRJ0N41tFULh1QOiaWnFxrrILGzwKsiB64wl1J5A_rdA/formResponse" method="post" target="hidden_iframe" onsubmit="showPopup()">
                 <h3 class="message-title">🎄 Type What Mina Calls You 🎄</h3>
@@ -288,8 +288,8 @@
 
         function updateCountdown() {
             const now = new Date();
-            const newYear = new Date(now.getFullYear() + 1, 0, 1);
-            const diff = newYear - now;
+            const newYear = new Date(2027, 0, 1);
+            const diff = Math.max(0, newYear - now);
             document.getElementById('months').textContent = Math.floor(diff / (1000 * 60 * 60 * 24 * 30));
             document.getElementById('weeks').textContent = Math.floor(diff / (1000 * 60 * 60 * 24 * 7));
             document.getElementById('days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
