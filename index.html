@@ -84,14 +84,12 @@ h2.wish { margin-bottom: clamp(1rem, 3vw, 2rem); }
 </div>
 
 <script>
-// Paste your Apps Script web app URL (ends in /exec) here
-const SCRIPT_URL = 'YOUR_EXEC_URL';
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSekCnCRJ0N41tFULh1QOiaWnFxrrILGzwKsiB64wl1J5A_rdA/formResponse';
 
 const $ = id => document.getElementById(id);
 const form = $('messageForm'), nameBox = $('nameInput'), messageBox = $('messageInput');
 const button = form.querySelector('button');
 const buttonText = button.textContent;
-let messageId = null;
 
 function closeWelcome() {
   $('welcomePopup').style.display = 'none';
@@ -111,25 +109,25 @@ function closePopup() { $('successPopup').style.display = 'none'; }
 // Keep the draft if the page is refreshed
 try { messageBox.value = localStorage.getItem('draft') || ''; } catch (e) {}
 form.addEventListener('input', () => {
-  messageId = null;
   try { localStorage.setItem('draft', messageBox.value); } catch (e) {}
 });
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  messageId = messageId || Date.now() + '-' + Math.random().toString(36).slice(2);
-  const body = new URLSearchParams({ id: messageId, name: nameBox.value, message: messageBox.value });
+  const body = new URLSearchParams({ 'entry.1390583614': nameBox.value, 'entry.51159881': messageBox.value });
   button.disabled = true;
   button.textContent = 'Sending...';
   messageBox.readOnly = nameBox.readOnly = true;
 
+  // Google hides its reply from other sites, so this confirms the request went through
   let saved = false;
   for (let attempt = 0; attempt < 3 && !saved; attempt++) {
     try {
-      const res = await fetch(SCRIPT_URL, { method: 'POST', body, signal: AbortSignal.timeout(40000) });
-      saved = (await res.text()) === 'saved';
-    } catch (e) {}
-    if (!saved && attempt < 2) await new Promise(r => setTimeout(r, 2000));
+      await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body, signal: AbortSignal.timeout(20000) });
+      saved = true;
+    } catch (e) {
+      if (attempt < 2) await new Promise(r => setTimeout(r, 2000));
+    }
   }
 
   button.disabled = false;
@@ -138,7 +136,6 @@ form.addEventListener('submit', async event => {
 
   if (saved) {
     messageBox.value = '';   // clears the message only
-    messageId = null;
     try { localStorage.removeItem('draft'); } catch (e) {}
     showPopup();
   } else {
